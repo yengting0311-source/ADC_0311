@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+    <title>Logic Architect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'logic-bg': '#0f172a',
+              'logic-grid': '#1e293b',
+              'wire-off': '#334155',
+              'wire-on': '#4ade80',
+              'gate-body': '#1e293b',
+              'gate-border': '#475569',
+            },
+            fontFamily: {
+              mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', "Liberation Mono", "Courier New", 'monospace'],
+            },
+            animation: {
+              'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'fade-in': 'fadeIn 0.5s ease-out',
+              'slide-up': 'slideUp 0.5s ease-out',
+              'glow': 'glow 2s ease-in-out infinite alternate',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              slideUp: {
+                '0%': { transform: 'translateY(20px)', opacity: '0' },
+                '100%': { transform: 'translateY(0)', opacity: '1' },
+              },
+              glow: {
+                '0%': { textShadow: '0 0 5px rgba(56, 189, 248, 0.5)' },
+                '100%': { textShadow: '0 0 20px rgba(56, 189, 248, 1), 0 0 10px rgba(56, 189, 248, 0.8)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        background-color: #0f172a;
+        color: white;
+        touch-action: none; /* Critical for tablet games to prevent scrolling/zooming */
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      /* Infinite Grid Style */
+      .infinite-grid {
+        background-color: #0f172a;
+        background-size: 40px 40px;
+        background-image:
+          linear-gradient(to right, #1e293b 1px, transparent 1px),
+          linear-gradient(to bottom, #1e293b 1px, transparent 1px);
+        /* Large size to simulate infinity */
+        width: 10000px;
+        height: 10000px;
+        position: absolute;
+        left: -5000px;
+        top: -5000px;
+        pointer-events: none; /* Let clicks pass through to pan handler */
+      }
+
+      /* Custom scrollbar for webkit */
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: #0f172a; 
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #334155; 
+        border-radius: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: #475569; 
+      }
+
+      /* Moving Background for Menu */
+      .menu-grid-bg {
+        position: absolute;
+        inset: 0;
+        background-size: 50px 50px;
+        background-image:
+          linear-gradient(to right, rgba(30, 41, 59, 0.5) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(30, 41, 59, 0.5) 1px, transparent 1px);
+        animation: gridMove 20s linear infinite;
+        z-index: 0;
+      }
+
+      @keyframes gridMove {
+        0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+        100% { transform: perspective(500px) rotateX(60deg) translateY(50px); }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "uuid": "https://aistudiocdn.com/uuid@^13.0.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
